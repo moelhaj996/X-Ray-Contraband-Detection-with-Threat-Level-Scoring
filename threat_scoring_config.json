@@ -1,0 +1,71 @@
+{
+  "model_path": "/Users/mohamedelhajsuliman/Desktop/Computer vision project /X-Ray-Contraband-Detection-with-Threat-Level-Scoring/runs/contraband_detector/weights/best.pt",
+  "class_names": [
+    "Firearm",
+    "Knife",
+    "Battery",
+    "Liquid",
+    "Electronics",
+    "Tool",
+    "Explosive",
+    "Blade",
+    "Lighter",
+    "Container",
+    "Unknown"
+  ],
+  "class_weights": {
+    "0": 0.4,
+    "1": 0.4,
+    "2": 0.4,
+    "3": 0.4,
+    "4": 0.4,
+    "5": 0.4,
+    "6": 0.4,
+    "7": 0.4,
+    "8": 0.4,
+    "9": 0.4,
+    "10": 0.4
+  },
+  "thresholds": {
+    "clear": 0.35,
+    "secondary": 0.7
+  },
+  "security_levels": {
+    "low": {
+      "clear": 0.45,
+      "secondary": 0.75,
+      "description": "Low security mode - fewer manual inspections"
+    },
+    "normal": {
+      "clear": 0.35,
+      "secondary": 0.7,
+      "description": "Normal security mode - balanced approach"
+    },
+    "high": {
+      "clear": 0.25,
+      "secondary": 0.6,
+      "description": "High security mode - more sensitive detection"
+    },
+    "critical": {
+      "clear": 0.15,
+      "secondary": 0.5,
+      "description": "Critical security mode - maximum sensitivity"
+    }
+  },
+  "current_security_level": "normal",
+  "edge_case_logging": {
+    "enabled": true,
+    "confidence_min": 0.4,
+    "confidence_max": 0.6,
+    "save_path": "edge_cases"
+  },
+  "detection_confidence": 0.25,
+  "version": "2.0",
+  "features": [
+    "threat_scoring",
+    "location_tracking",
+    "dynamic_thresholds",
+    "edge_case_logging",
+    "class_name_mapping"
+  ]
+}
